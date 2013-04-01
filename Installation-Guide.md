@@ -29,3 +29,5 @@ This will place SteamBot's needed external dependencies in ``SteamBot\Lib\``. On
 To compile the source code use your favorite C# IDE to open [the solution file] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot.sln). 
 
 Development was done in Microsoft Visual Studio 2010 and MonoDevelop and both of those IDE can be used to compile the code. Visual Studio does provide a free "Express Edition" that can be used and MonoDevelop is a free and open source IDE.
+
+Once the code is compiled it should output an executable to ``SteamBot\Bin\<type>\SteamBot.exe`` where ``<type>`` is either Debug or Release depending on what you have selected. The default should be Debug. You can now move to configuring your bots via the ``settings.json`` file.
