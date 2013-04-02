@@ -34,4 +34,4 @@ Once the code is compiled it should output an executable to ``SteamBot\Bin\<type
 
 ## Configuring your Bot
 
-Using the ``settings.json`` file is the main way to configure the bot. See the [Configuration Guide] (wiki/Configuration-Guide) for detailed information about using this file to configure your bot.
+Using the ``settings.json`` file is the main way to configure the bot. See the [Configuration Guide] (Configuration-Guide) for detailed information about using this file to configure your bot.
