@@ -45,9 +45,10 @@ These configuration options are global to the entire SteamBot application as opp
 
 ### Bot Configuration Array
 
-``Bots``: An array of JSON objects containing information about each individual bot you will be running. You can run multiple bots at the same time by having multiple elements in the `Bots` array. These entries must be separated by a comma.
+The ``Bots`` object is an array of JSON objects containing information about each individual bot you will be running. You can run multiple bots at the same time by having multiple elements in the `Bots` array. Each bot object must be separated by a comma.
 
 Each entry in the ``Bots`` array consists of the following string-values pairs:
+
 - ``Username``: **REQUIRED** The Steam user name for this bot. It should be a string in quotes.
 
 - ``Password``: **REQUIRED** The password for the Steam user associated with this bot. It should be a string in quotes.
@@ -60,7 +61,7 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
 
 - ``BotControlClass``: **REQUIRED** The fully qualified class name that controls how this specific bot will behave. **It must be the fully qualified class (ie. SteamBot.SimpleUserHandler`).** Generally, this type is in a separate file like [SimpleUserHandler.cs] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/SimpleUserHandler.cs).  It should be a string in quotes.
 
-    Currently the SteamBot provides two default classes that can be used as a bot control class, **SteamBot.SimpleUserHandler** and **SteamBot.AdminUserHandler**. These classes can be extended or used as a basis for creating a new user handler class. See the next section for details on creating User Handlers.
+    Currently the SteamBot provides two default classes that can be used as a bot control class, *SteamBot.SimpleUserHandler* and *SteamBot.AdminUserHandler*. These classes can be extended or used as a basis for creating a new user handler class. See the next section for details on creating User Handlers.
 
 - ``Admins``: Additional admins, specific to this bot. 64-bit Steam IDs _(optional)_
 
@@ -81,7 +82,52 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
     - ``Interface``: Events that require user interaction, such as entering a Steam Guard code to complete a login.
     - ``Nothing``: A log level that suppresses all previous levels. _(not recommended)_
 
-### Step 2 ###
-1. Next you need to actually edit the bot to make it do what you want.
-2. You can edit the files `SimpleUserHandler.cs` or `AdminUserHandler.cs` as they contains examples of most everything you need. Alternatively, you can subclass `UserHandler` and create your own class to control bot behavior. If you do this, remember to modify the `BotControlClass` setting in your configuration. Add your code to each of the events. Events are explained in code comments.
-3. Look at the section below to see some useful information if you intend to create your own `UserHandler`.
+## Full Customization With UserHandlers
+
+You can edit the files ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` as they contain examples of most everything you need to fully customize your bot. Alternatively, you can create a new subclass of ``UserHandler`` and create your own class to control bot behavior. 
+
+To create a custom User Handler you are going to create a class that inherits from `SteamBot.UserHandler`. This class is an abstract base class that provides several methods that *must be overridden* in order to work. These methods are mostly reactionary in nature, i.e. what to do when the bot has been proposed a trade or sent a message. These explained well in `UserHandler.cs` code comments. Here is a basic run-down of what's available to your subclass if you decide to do this:
+
+*If you create your own handler, remember to modify the ``BotControlClass`` setting in your configuration.*
+
+### Steam Community
+
+#### ``UserHandler.IsAdmin``
+Returns `true` if the other user interacting with the bot is one of the configured Admins. See settings.json format above.
+
+#### ``UserHandler.Log``
+The `Log` class for the Bot that you can use this to output important information to the console you see on the screen.
+
+#### ``UserHandler.Bot``
+The `Bot` instance for the bot the user handler is running for. You can use this to access some advanced features of the Bot like the Steam Friends system below.
+
+#### ``UserHandler.Bot.SteamFriends.SendChatMessage(SteamID target, EChatEntryType type, string message)``
+Send a chat message to the specified user (by steam id).
+
+#### ``UserHandler.Bot.SteamFriends.AddFriend(SteamID steamId)``
+Add a friend by steam id.
+
+#### ``UserHandler.Bot.SteamFriends.RemoveFriend(SteamID steamId)``
+Remove a friend by steam id.
+
+### Trade Support
+
+Most of the trade interaction will occur through the abstract methods that you will have to implement as a subclass. These are mostly Trade events that happened outside of the Bot. For example `OnTradeAddItem` is called when the other user adds an item to the trade window. In this function your class could add equal, lesser, or greater value items (or send the user a nasty message about low-balling). To do this you will have to interact with the trade via the `UserHandler.Trade` object described below.
+
+#### ``UserHandler.Trade.AddItem(ulong itemid)``
+Add an item by its `id` property into the next available slot in the trade window.
+
+#### ``UserHandler.Trade.AddItemByDefindex(int defindex)``
+Same as AddItem, but you specify the defindex of the item instead of the id.
+
+#### ``UserHandler.Trade.RemoveItem(ulong itemid)``
+Removes the specified item from the trade window.
+
+#### ``UserHandler.Trade.SetReady(bool ready)``
+Sets the trade ready-status depending on the `ready` parameter. `true` to set the bot's status to ready.
+
+#### ``UserHandler.Trade.AcceptTrade()``
+Calling this method accepts the trade. It's the second step after both parties ready-up.
+
+#### ``UserHandler.Trade.SendMessage(string msg)``
+Sends a message to the other user over trade chat.
