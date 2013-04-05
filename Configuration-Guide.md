@@ -84,9 +84,11 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
 
 ## Full Customization With UserHandlers
 
-You can edit the files ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` as they contain examples of most everything you need to fully customize your bot. Alternatively, you can create a new subclass of ``UserHandler`` and create your own class to control bot behavior. 
+You can edit the files ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` as they contain examples of most everything you need to fully customize your bot. Alternatively, you can create a new user handler to control bot behavior. 
 
-To create a custom User Handler you are going to create a class that inherits from `SteamBot.UserHandler`. This class is an abstract base class that provides several methods that *must be overridden* in order to work. These methods are mostly reactionary in nature, i.e. what to do when the bot has been proposed a trade or sent a message. These explained well in `UserHandler.cs` code comments. Here is a basic run-down of what's available to your subclass if you decide to do this:
+To create a custom User Handler you are going to create a class that inherits from `SteamBot.UserHandler`. ``UserHandler`` is an abstract base class that provides several methods that *must be overridden* in order to work. When you override them in your custom class you can provide any implementation you want in order to fully customize your bot's responses to trades, responses to chat messages, item validation, etc. 
+
+The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do when the bot has been proposed a trade or sent a message. These methods are explained in `UserHandler.cs` code comments but here is a basic run-down of what's available to your subclass if you decide to do this:
 
 *If you create your own handler, remember to modify the ``BotControlClass`` setting in your configuration.*
 
