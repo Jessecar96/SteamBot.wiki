@@ -15,6 +15,7 @@ Here is a copy the [template file](https://github.com/Jessecar96/SteamBot/blob/m
 "Admins":["234567"],
 "ApiKey":"Steam API Key goes here!",
 "mainLog": "syslog.log",
+"UseSeparateProcesses": "false",
 "Bots": [
         {
             "Username":"BOT USERNAME",
