@@ -37,15 +37,17 @@ Here is a copy the [template file](https://github.com/Jessecar96/SteamBot/blob/m
 
 These configuration options are global to the entire SteamBot application as opposed to the per-bot options in the next section.
 
-``Admins``: An array of Steam Profile IDs (64 bit IDs) of the users that are an Admin of your bot(s). Each Profile ID should be a string in quotes and separated by a comma. These admins are global to all bots listed in the ``Bots`` array.
+`Admins`: An array of Steam Profile IDs (64 bit IDs) of the users that are an Admin of your bot(s). Each Profile ID should be a string in quotes and separated by a comma. These admins are global to all bots listed in the ``Bots`` array.
 
-``ApiKey``: The API key you have been assigned by Valve. If you do not have one, it can be requested from Value at their [Web API Key](http://steamcommunity.com/dev/apikey) page. **This is required and the bot(s) will not work without an API Key**. The API Key should be a string in quotes.
+`ApiKey`: The API key you have been assigned by Valve. If you do not have one, it can be requested from Value at their [Web API Key](http://steamcommunity.com/dev/apikey) page. **This is required and the bot(s) will not work without an API Key**. The API Key should be a string in quotes.
 
-``mainLog``: The log containing runtime information for all bots. This is independent of the logs for each Bot.
+`mainLog`: The log containing runtime information for all bots. This is independent of the logs for each Bot.
+
+`UseSeparateProcesses`: Determines whether or not bot manager opens each bot in it's own process. Default is `false`.
 
 ### Bot Configuration Array
 
-The ``Bots`` object is an array of JSON objects containing information about each individual bot you will be running. You can run multiple bots at the same time by having multiple elements in the `Bots` array. Each bot object must be separated by a comma.
+The `Bots` object is an array of JSON objects containing information about each individual bot you will be running. You can run multiple bots at the same time by having multiple elements in the `Bots` array. Each bot object must be separated by a comma.
 
 Each entry in the ``Bots`` array consists of the following string-values pairs:
 
