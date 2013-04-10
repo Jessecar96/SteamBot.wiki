@@ -32,7 +32,13 @@ Development was done in Microsoft Visual Studio 2010 and MonoDevelop and both of
 
 Once the code is compiled it should output an executable to ``SteamBot\Bin\<type>\SteamBot.exe`` where ``<type>`` is either Debug or Release depending on what you have selected. The default should be Debug. You can now move to configuring your bots via the ``settings.json`` file.
 
-Note, if you are using MonoDevelop and get an error similar to `The type or namespace name 'ProtoBuf' could not be found in the global namespace`, the work around is to build the solution twice. This error occurs because MonoDevelop doesn't contain a way to specify build order, and certain projects within the solution must be built before another (mainly `protobuf-net` needs to be built before `SteamKit`). Another option is to use Visual Studio 2010. Note that the solution file is currently for Visual Studio 2010. If you are using a new version, you may need to respecify build order. 
+*Note*, if you are using MonoDevelop and get an error similar to:
+```
+The type or namespace name "ProtoBuf" could not be found in the global namespace
+```
+then the work around is to build the solution twice. This error occurs because MonoDevelop doesn't contain a way to specify build order, and certain projects within the solution must be built before another (mainly `protobuf-net` needs to be built before `SteamKit`). 
+
+Visual Studio 2010 does not have any issues with the build order because the solution file was created with Visual Studio 2010 and it specifies the build order correctly. If you are using a different version of Visual Studio (like 2012, or 2008), you may need to respecify build order in the solution. 
 
 ## Configuring your Bot
 
