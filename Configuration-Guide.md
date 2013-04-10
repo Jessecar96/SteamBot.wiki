@@ -88,11 +88,13 @@ You can edit the files ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` as th
 
 To create a custom User Handler you are going to create a class that inherits from `SteamBot.UserHandler`. ``UserHandler`` is an abstract base class that provides several methods that *must be overridden* in order to work. When you override them in your custom class you can provide any implementation you want in order to fully customize your bot's responses to trades, responses to chat messages, item validation, etc. 
 
-The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do when the bot has been proposed a trade or sent a message. These methods are explained in `UserHandler.cs` code comments but here is a basic run-down of what's available to your subclass if you decide to do this:
+The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do when the bot has been proposed a trade or sent a message. These methods are explained in [UserHandler.cs] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/UserHandler.cs) code comments but here is a basic run-down of what's available to your subclass if you decide to do this:
 
 *If you create your own handler, remember to modify the ``BotControlClass`` setting in your configuration.*
 
-### Steam Community
+### Inherited Properties
+
+The following are some variables and properties that are inherited from `UserHandler.cs` and are available to you when you subclass your custom user handler. See [the source] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/UserHandler.cs) for more information.
 
 #### ``UserHandler.IsAdmin``
 Returns `true` if the other user interacting with the bot is one of the configured Admins. See settings.json format above.
@@ -101,16 +103,11 @@ Returns `true` if the other user interacting with the bot is one of the configur
 The `Log` class for the Bot that you can use this to output important information to the console you see on the screen.
 
 #### ``UserHandler.Bot``
-The `Bot` instance for the bot the user handler is running for. You can use this to access some advanced features of the Bot like the Steam Friends system below.
+The `Bot` instance for the bot the user handler is running for. You can use this to access some advanced features of the Bot like the Steam Friends system and the Trade system below.
 
-#### ``UserHandler.Bot.SteamFriends.SendChatMessage(SteamID target, EChatEntryType type, string message)``
-Send a chat message to the specified user (by steam id).
-
-#### ``UserHandler.Bot.SteamFriends.AddFriend(SteamID steamId)``
-Add a friend by steam id.
-
-#### ``UserHandler.Bot.SteamFriends.RemoveFriend(SteamID steamId)``
-Remove a friend by steam id.
+ - `UserHandler.Bot.SteamFriends.SendChatMessage(SteamID target, EChatEntryType type, string message)`: Send a chat message to  the specified user (by profile id).
+ - `UserHandler.Bot.SteamFriends.AddFriend(SteamID steamId)`: Add a friend (by profile id).
+ - `UserHandler.Bot.SteamFriends.RemoveFriend(SteamID steamId)`: Remove a friend (by profile id).
 
 ### Trade Support
 
@@ -133,3 +130,19 @@ Calling this method accepts the trade. It's the second step after both parties r
 
 #### ``UserHandler.Trade.SendMessage(string msg)``
 Sends a message to the other user over trade chat.
+
+#### Methods to Override
+These abstract methods need to be overridden in your customized UserHandler. They are called when certain events occur.
+
+ - `OnFriendAdd`: Called when the user adds the bot as a friend.
+ - `OnFriendRemove`: Called when the user removes the bot as a friend.
+ - `OnMessage`: Called when a message is received via Steam Chat.
+ - `OnTradeRequest`: Called when a user sends the bot a trade request.
+ - `OnTradeError`: Called if an error occurs during trading.
+ - `OnTradeTimeout`: Called if `MaximumTradeTime` or `MaximumActionGap` is exceeded.
+ - `OnTradeInit`: Called when a trade is initiated (occurs after `OnTradeRequest`).
+ - `OnTradeAddItem`: Called when an item is added to the trade.
+ - `OnTradeRemoveItem`: Called when an item is removed from the trade.
+ - `OnTradeMessage`: Called when a message is received in Trade Chat (not to be confused with `OnMessage`, which is for Steam Chat).
+ - `OnTradeReady`: Called when user changes their Ready Status.
+ - `OnTradeAccept`: Called when the user accepts the trade.
