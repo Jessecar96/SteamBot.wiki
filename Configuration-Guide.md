@@ -113,22 +113,17 @@ The `Bot` instance for the bot the user handler is running for. You can use this
 
 Most of the trade interaction will occur through the abstract methods that you will have to implement as a subclass. These are mostly Trade events that happened outside of the Bot. For example `OnTradeAddItem` is called when the other user adds an item to the trade window. In this function your class could add equal, lesser, or greater value items (or send the user a nasty message about low-balling). To do this you will have to interact with the trade via the `UserHandler.Trade` object described below.
 
-#### ``UserHandler.Trade.AddItem(ulong itemid)``
+- ``UserHandler.Trade.AddItem(ulong itemid)``
 Add an item by its `id` property into the next available slot in the trade window.
-
-#### ``UserHandler.Trade.AddItemByDefindex(int defindex)``
+- ``UserHandler.Trade.AddItemByDefindex(int defindex)``
 Same as AddItem, but you specify the defindex of the item instead of the id.
-
-#### ``UserHandler.Trade.RemoveItem(ulong itemid)``
+- ``UserHandler.Trade.RemoveItem(ulong itemid)``
 Removes the specified item from the trade window.
-
-#### ``UserHandler.Trade.SetReady(bool ready)``
+- ``UserHandler.Trade.SetReady(bool ready)``
 Sets the trade ready-status depending on the `ready` parameter. `true` to set the bot's status to ready.
-
-#### ``UserHandler.Trade.AcceptTrade()``
+- ``UserHandler.Trade.AcceptTrade()``
 Calling this method accepts the trade. It's the second step after both parties ready-up.
-
-#### ``UserHandler.Trade.SendMessage(string msg)``
+- ``UserHandler.Trade.SendMessage(string msg)``
 Sends a message to the other user over trade chat.
 
 #### Methods to Override
