@@ -30,7 +30,9 @@ To compile the source code use your favorite C# IDE to open [the solution file] 
 
 Development was done in Microsoft Visual Studio 2010 and MonoDevelop and both of those IDE can be used to compile the code. Visual Studio does provide a free "Express Edition" that can be used and MonoDevelop is a free and open source IDE.
 
-Once the code is compiled it should output an executable to ``SteamBot\Bin\<type>\SteamBot.exe`` where ``<type>`` is either Debug or Release depending on what you have selected. The default should be Debug. You can now move to configuring your bots via the ``settings.json`` file.
+Once the code is compiled it should output an executable to ``SteamBot\Bin\<type>\SteamBot.exe`` where ``<type>`` is either Debug or Release depending on what you have selected. The default will generally be *Debug*. If you are testing and debugging your code this is fine but it should be changed to *Release* when building for a deployed environment such as running the bot full time on a server.
+
+You can now move to configuring your bots via the ``settings.json`` file.
 
 *Note*, if you are using MonoDevelop and get an error similar to:
 ```
