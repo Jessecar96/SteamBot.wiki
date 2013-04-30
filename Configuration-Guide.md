@@ -48,7 +48,7 @@ These configuration options are global to the entire SteamBot application as opp
 
 `UseSeparateProcesses`: Determines whether or not bot manager opens each bot in it's own process. Default is `false`.
 
-`AutoStartBots': If set to true, all of the configured bots in the `Bots` array will be started when the program starts. If set to false the embedded per-bot option will dictate whether the bot will be started.
+`AutoStartBots`: If set to true, all of the configured bots in the `Bots` array will be started when the program starts. If set to false the embedded per-bot option will dictate whether the bot will be started.
 
 ### Bot Configuration Array
 
