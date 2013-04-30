@@ -88,8 +88,7 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
     - ``Error``: Event that prevents the bot from continuing to function without corrective action.
     - ``Interface``: Events that require user interaction, such as entering a Steam Guard code to complete a login.
     - ``Nothing``: A log level that suppresses all previous levels. _(not recommended)_
-
-- `AutoStart': When the above `AutoStartBots` is false this can be set to true to make this individual bot start. This value is not required and will default to true when not present.
+- `AutoStart`: When the above `AutoStartBots` is false this can be set to true to make this individual bot start. This value is not required and will default to true when not present.
 
 ## Full Customization With UserHandlers
 
