@@ -16,7 +16,7 @@ Here is a copy the [template file](https://github.com/Jessecar96/SteamBot/blob/m
 "ApiKey":"Steam API Key goes here!",
 "mainLog": "syslog.log",
 "UseSeparateProcesses": "false",
-"AutoStartBots": "true",
+"AutoStartAllBots": "true",
 "Bots": [
         {
             "Username":"BOT USERNAME",
@@ -48,7 +48,7 @@ These configuration options are global to the entire SteamBot application as opp
 
 `UseSeparateProcesses`: Determines whether or not bot manager opens each bot in it's own process. Default is `false`.
 
-`AutoStartBots`: If set to true, all of the configured bots in the `Bots` array will be started when the program starts. If set to false the embedded per-bot option will dictate whether the bot will be started.
+`AutoStartAllBots`: If set to true, all of the configured bots in the `Bots` array will be started when the program starts. If set to false the embedded per-bot option will dictate whether the bot will be started.
 
 ### Bot Configuration Array
 
@@ -88,7 +88,7 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
     - ``Error``: Event that prevents the bot from continuing to function without corrective action.
     - ``Interface``: Events that require user interaction, such as entering a Steam Guard code to complete a login.
     - ``Nothing``: A log level that suppresses all previous levels. _(not recommended)_
-- `AutoStart`: When the above `AutoStartBots` is false this can be set to true to make this individual bot start. This value is not required and will default to true when not present.
+- `AutoStart`: When the above `AutoStartAllBots` is false this can be set to true to make this individual bot start. This value is not required and will default to true when not present.
 
 ## Full Customization With UserHandlers
 
