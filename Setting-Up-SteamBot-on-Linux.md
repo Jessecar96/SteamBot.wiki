@@ -67,11 +67,11 @@ If your bot is getting stuck in an "Authentication failed, retrying in 2s..." lo
 
 ##Debian-based
 
-Type **apt-get install mono-complete**.
+Type `apt-get install mono-complete`.
 
 ##RHEL6-based
 
-Save the following to **/etc/yum-repos-d/mono.repo**:
+Save the following to `/etc/yum-repos-d/mono.repo`:
 
     [mono]
     name=opensuse-mono
@@ -79,4 +79,4 @@ Save the following to **/etc/yum-repos-d/mono.repo**:
     enabled=1
     gpgcheck=0
 
-Type **yum install mono-complete**.
+Type `yum install mono-complete`.
