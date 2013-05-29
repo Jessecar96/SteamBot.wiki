@@ -60,3 +60,23 @@ At the time of writing, the terminal will output something similar to this:
 # Run SteamBot
 
 After you have installed the latest Mono, you will be able to use SteamBot by navigating to the directory where SteamBot was compiled (`Bin/Debug` or `Bin/Release`) and typing `mono SteamBot.exe`.
+
+# Authentication issues
+
+If your bot is getting stuck in an "Authentication failed, retrying in 2s..." loop, it's a problem with your installation of Mono. If this happens, you will probably need to download Mono from a repository instead of via GitHub. Installing from git appears to be slower and more error-prone.
+
+##Debian-based
+
+Type **apt-get install mono-complete**.
+
+##RHEL6-based
+
+Save the following to **/etc/yum-repos-d/mono.repo**:
+
+> [mono]
+> name=opensuse-mono
+> baseurl=http://download.opensuse.org/repositories/Mono:/EL6/RHEL6/
+> enabled=1
+> gpgcheck=0
+
+Type **yum install mono-complete**.
