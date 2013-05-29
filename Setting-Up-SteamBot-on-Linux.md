@@ -63,7 +63,7 @@ After you have installed the latest Mono, you will be able to use SteamBot by na
 
 # Authentication issues
 
-If your bot is getting stuck in an "Authentication failed, retrying in 2s..." loop, it's a problem with your installation of Mono. If this happens, you will probably need to download Mono from a repository instead of via GitHub. Installing from git appears to be slower and more error-prone.
+If your bot is getting stuck in an "Authentication failed, retrying in 2s..." loop, it's a problem with your installation of Mono. If this happens, you will need to download Mono from a repository instead of via GitHub.
 
 ##Debian-based
 
