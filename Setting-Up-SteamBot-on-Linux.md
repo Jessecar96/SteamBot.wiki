@@ -73,10 +73,10 @@ Type **apt-get install mono-complete**.
 
 Save the following to **/etc/yum-repos-d/mono.repo**:
 
-> [mono]
-> name=opensuse-mono
-> baseurl=http://download.opensuse.org/repositories/Mono:/EL6/RHEL6/
-> enabled=1
-> gpgcheck=0
+    [mono]
+    name=opensuse-mono
+    baseurl=http://download.opensuse.org/repositories/Mono:/EL6/RHEL6/
+    enabled=1
+    gpgcheck=0
 
 Type **yum install mono-complete**.
