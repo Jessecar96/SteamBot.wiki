@@ -100,7 +100,7 @@ The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do wh
 
 *If you create your own handler, remember to modify the ``BotControlClass`` setting in your configuration.*
 
-If you are importing a preexisting handler, it needs to be added to the same project as the ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` files (by default, this is `ExampleBot`). To add an item to the existing project, follow these [directions](http://msdn.microsoft.com/en-us/library/9f4t9t92%28v=vs.100%29.aspx) when using Visual Studio
+If you are importing a preexisting handler, it needs to be added to the same project as the ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` files (by default, this is `ExampleBot`). To add an item to the existing project, follow these [directions](http://msdn.microsoft.com/en-us/library/9f4t9t92%28v=vs.100%29.aspx) when using Visual Studio. Once its added, rebuild the source and the preexisting handler should be available to use in your SteamBot.
 
 ### Inherited Properties
 
