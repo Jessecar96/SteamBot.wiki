@@ -100,6 +100,8 @@ The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do wh
 
 *If you create your own handler, remember to modify the ``BotControlClass`` setting in your configuration.*
 
+If you are importing a preexisting handler, it needs to be added to the same project as the ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` files (by default, this is `ExampleBot`)
+
 ### Inherited Properties
 
 The following are some variables and properties that are inherited from `UserHandler.cs` and are available to you when you subclass your custom user handler. See [the source] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/UserHandler.cs) for more information.
