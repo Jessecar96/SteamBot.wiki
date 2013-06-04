@@ -139,8 +139,10 @@ Sends a message to the other user over trade chat.
 #### Methods to Override
 These abstract methods need to be overridden in your customized UserHandler. They are called when certain events occur.
 
+ - `OnChatRoomMessage`: Called when a chat room message is sent in a group chat.
  - `OnFriendAdd`: Called when the user adds the bot as a friend.
  - `OnFriendRemove`: Called when the user removes the bot as a friend.
+ - `OnLoginCompleted`: Called when the bot finishes logging into the Steam network.
  - `OnMessage`: Called when a message is received via Steam Chat.
  - `OnTradeRequest`: Called when a user sends the bot a trade request.
  - `OnTradeError`: Called if an error occurs during trading.
