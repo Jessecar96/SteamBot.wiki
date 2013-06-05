@@ -64,7 +64,7 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
 
 - ``ChatResponse``: **REQUIRED** This is the response the bot will provide when a user chats with it via Steam Friends. It should be a string in quotes.
 
-- ``logFile``: **REQUIRED** The log file for this specific bot. It should be a string in quotes.
+- ``logFile``: **REQUIRED** The log file for this specific bot. It should be a string in quotes. This file must be unique for each bot.
 
 - ``BotControlClass``: **REQUIRED** The fully qualified class name that controls how this specific bot will behave. **It must be the fully qualified class (ie. SteamBot.SimpleUserHandler`).** Generally, this type is in a separate file like [SimpleUserHandler.cs] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/SimpleUserHandler.cs).  It should be a string in quotes.
 
