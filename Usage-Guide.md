@@ -9,5 +9,5 @@ The Bot Manager allows a user to command the bots, whether in separate processes
 - `help`: Shows available commands
 - `auth` : use to enter in a Steam Guard authentication string. The command is in the format `auth X=Y` where X = **zero-based index** of the configured bot and Y = the steamguard code. 
 
-The `UseSeparateProcesses` option from `settings.json` controls whether the bots will remain in one console (with each bot in a separate thread) or whether it will use separate individual processes with console windows for each bot plus the bot manager. The bot manager commands will work either way.
+The `UseSeparateProcesses` option from `settings.json` controls whether the bots will will remain part of the same process but use separate threads whether it will use separate individual processes per bot. The bot manager commands will work either way.
 
