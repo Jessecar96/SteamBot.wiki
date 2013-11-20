@@ -1,22 +1,14 @@
-These installation instructions will guide you through the processes of downloading and compiling SteamBot. There are no releases yet and the bot source code **must** be cloned from Github and compiled in order to run it.
+These installation instructions will guide you through the processes of downloading and compiling SteamBot.
 
-## Install Git
+## Install Git (optional)
 
 Find a Git installation for your platform and install it. On Windows systems you can use [Github for Windows] (http://windows.github.com/). Whatever you install, it should provide a command prompt shell or integrate with an existing system prompt.
 
 ## Getting the Code
 
-**You can NOT use the Github zip file download. You must clone the repository**
+The code may be downloaded from GitHub via cloning or downloading the snapshot zip file.
 
-To clone the git repository available here on Github, type this into your command prompt:
-
-```bash
-$ git clone https://github.com/Jessecar96/SteamBot.git
-```
-
-Once this is done, you'll need to initialize the sub-modules that SteamBot requires to be downloaded.
-
-Go [here](http://visualstudiogallery.msdn.microsoft.com/27077b70-9dad-4c64-adcf-c7cf6bc9970c) to download NuGet package manager.
+Go [here](http://visualstudiogallery.msdn.microsoft.com/27077b70-9dad-4c64-adcf-c7cf6bc9970c) to download the NuGet package manager.
 
 This will place SteamBot's needed external dependencies in ``SteamBot\packages\``. Once these are downloaded you have all the files needed to compile the source code.
 
