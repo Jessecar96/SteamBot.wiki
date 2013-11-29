@@ -4,7 +4,7 @@ This guide will help you configuring your instance of SteamBot through the ``set
 See the [Installation Guide](Installation-Guide) for details on building the SteamBot project.
 
 ## Configure the Bot
-In order to run SteamBot you need to configure your bots propertly. This is done by creating a ``settings.json`` file located in the same place as the SteamBot executable or by renaming the ``settings-template.json``.
+In order to run SteamBot you need to configure your bots properties. This is done by creating a ``settings.json`` file located in the same place as the SteamBot executable or by renaming the ``settings-template.json``.
 
 The settings file is formatted using [JavaScript Object Notation (JSON)] (http://www.json.org) and must adhere to the syntactic structure of the language. Therefore it is advised to base your configuration off of the provided template file.
 
@@ -42,11 +42,11 @@ These configuration options are global to the entire SteamBot application as opp
 
 `Admins`: An array of Steam Profile IDs (64 bit IDs) of the users that are an Admin of your bot(s). Each Profile ID should be a string in quotes and separated by a comma. These admins are global to all bots listed in the ``Bots`` array.
 
-`ApiKey`: The API key you have been assigned by Valve. If you do not have one, it can be requested from Value at their [Web API Key](http://steamcommunity.com/dev/apikey) page. **This is required and the bot(s) will not work without an API Key**. The API Key should be a string in quotes.
+`ApiKey`: The API key you have been assigned by Valve. If you do not have one, it can be requested from Valve at their [Web API Key](http://steamcommunity.com/dev/apikey) page. **This is required and the bot(s) will not work without an API Key**. The API Key should be a string in quotes.
 
 `mainLog`: The log containing runtime information for all bots. This is independent of the logs for each Bot.
 
-`UseSeparateProcesses`: Determines whether or not bot manager opens each bot in it's own process. Default is `false`.
+`UseSeparateProcesses`: Determines whether or not bot manager opens each bot in its own process. Default is `false`.
 
 `AutoStartAllBots`: If set to true, all of the configured bots in the `Bots` array will be started when the program starts. If set to false the embedded per-bot option will dictate whether the bot will be started.
 
