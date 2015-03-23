@@ -21,6 +21,7 @@ Here is a copy the [template file](https://github.com/Jessecar96/SteamBot/blob/m
         {
             "Username":"BOT USERNAME",
             "Password":"BOT PASSWORD",
+            "ApiKey":"Bot specific apiKey",
             "DisplayName":"TestBot",
             "ChatResponse":"Hi there bro",
             "logFile": "TestBot.log",
@@ -29,8 +30,10 @@ Here is a copy the [template file](https://github.com/Jessecar96/SteamBot/blob/m
             "MaximumActionGap":30,
             "DisplayNamePrefix":"[AutomatedBot] ",
             "TradePollingInterval":800,
-            "LogLevel":"Success",
-            "AutoStart": "true"
+            "ConsoleLogLevel":"Success",
+            "FileLogLevel":"Info",
+            "AutoStart": "true",
+            "SchemaLang":"en"
         }
     ]
 }
@@ -60,6 +63,8 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
 
 - ``Password``: **REQUIRED** The password for the Steam user associated with this bot. It should be a string in quotes.
 
+- ``ApiKey``: **REQUIRED for trade offers** Specific API key that is registered to this particular account. If not set, the bot will use the global API key.
+
 - ``DisplayName``: **REQUIRED** The name the bot will present on Steam. It should be a string in quotes.
 
 - ``ChatResponse``: **REQUIRED** This is the response the bot will provide when a user chats with it via Steam Friends. It should be a string in quotes.
@@ -80,7 +85,7 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
 
 - ``TradePollingInterval``: Length of time, in milliseconds, between polling events. Higher values reduce CPU usage at the cost of a slower trading session. It should be a numeric value. Default is 800 ms. Lowest value is 100 ms. _(optional)_
 
-- ``LogLevel``: Detail level of bot's log. In order from most verbose to least verbose, valid options are:
+- ``ConsoleLogLevel``: Detail level of bot's console log. In order from most verbose to least verbose, valid options are:
     - ``Debug``: Information that is helpful in performing diagnostics.
     - ``Info``: Generally useful information such as start/stop, polling events, etc. _(default)_
     - ``Success``: Events that have completed in an expected manner.
@@ -88,7 +93,12 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
     - ``Error``: Event that prevents the bot from continuing to function without corrective action.
     - ``Interface``: Events that require user interaction, such as entering a Steam Guard code to complete a login.
     - ``Nothing``: A log level that suppresses all previous levels. _(not recommended)_
+
+- ``FileLogLevel``: Same as `ConsoleLogLevel` but for the file log.
+
 - `AutoStart`: When the above `AutoStartAllBots` is false this can be set to true to make this individual bot start. This value is not required and will default to true when not present.
+
+- `SchemaLang`: Schema language used by the bot. If not set, schema language will be generic.
 
 ## Full Customization With UserHandlers
 
