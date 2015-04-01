@@ -18,7 +18,7 @@ If the compiler version is lower than 2.8.0 or your terminal tells you that the 
 
 ## Ubuntu/Debian installation
 
-If you are running an Ubuntu- or Debian-based distro, you will need to follow these steps:
+If you are running an Ubuntu- or Debian-6-or-lower- distro, you will need to follow these steps:
 
 ### Step 1. Install the required pre-requisites.
 
@@ -65,8 +65,7 @@ After you have installed the latest Mono, you will be able to use SteamBot by na
 
 If your bot is getting stuck in an "Authentication failed, retrying in 2s..." loop, it's a problem with your installation of Mono. If this happens, you will need to download Mono from a repository instead of via GitHub.
 
-##Debian-based
-
+##Debian 7+
 Type `apt-get install mono-complete`.
 
 ##RHEL6-based
