@@ -8,7 +8,7 @@ In order to run SteamBot you need to configure your bots properties. This is don
 
 The settings file is formatted using [JavaScript Object Notation (JSON)] (http://www.json.org) and must adhere to the syntactic structure of the language. Therefore it is advised to base your configuration off of the provided template file.
 
-Here is a copys the [template file](https://github.com/Jessecar96/SteamBot/blob/master/Bin/Debug/settings-template.json). This guide will describe each configuration option in the following sections.
+Here is a copy the [template file](https://github.com/Jessecar96/SteamBot/blob/master/Bin/Debug/settings-template.json). This guide will describe each configuration option in the following sections.
 
 ```json
 {
