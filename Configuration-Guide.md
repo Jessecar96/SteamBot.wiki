@@ -30,6 +30,7 @@ Here is a copy of the [template file](https://github.com/Jessecar96/SteamBot/blo
             "MaximumActionGap":30,
             "DisplayNamePrefix":"[AutomatedBot] ",
             "TradePollingInterval":800,
+            "TradeOfferPollingIntervalSecs":30,
             "ConsoleLogLevel":"Success",
             "FileLogLevel":"Info",
             "AutoStart": "true",
@@ -85,6 +86,8 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
 
 - ``TradePollingInterval``: Length of time, in milliseconds, between polling events. Higher values reduce CPU usage at the cost of a slower trading session. It should be a numeric value. Default is 800 ms. Lowest value is 100 ms. _(optional)_
 
+- ``TradeOfferPollingIntervalSecs``: Length of time, in seconds, between polling active trade offers for bot Steam Account.  Higher values reduce count of API calls to Steam at the cost of a higher trade offers waiting time. Default is 30 s. We do not recommend values lower than 5 s. _(optional)_
+
 - ``ConsoleLogLevel``: Detail level of bot's console log. In order from most verbose to least verbose, valid options are:
     - ``Debug``: Information that is helpful in performing diagnostics.
     - ``Info``: Generally useful information such as start/stop, polling events, etc. _(default)_
@@ -112,7 +115,7 @@ The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do wh
 
 If you are importing a preexisting handler, it needs to be added to the same project as the ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` files (by default, this is `ExampleBot`). To add an item to the existing project, follow these [directions](http://msdn.microsoft.com/en-us/library/9f4t9t92%28v=vs.100%29.aspx) when using Visual Studio. Once its added, rebuild the source and the preexisting handler should be available to use in your SteamBot.
 
-**Note:** This repository is for `SteamBot` and not custom handlers. If you are using one of the example handlers available in other [repositories](https://github.com/Jessecar96/SteamBotExamples) and have issues you will need to file support requests on those repositories.
+**Note:** This repository is for `SteamBot` and not custom handlers. If you are using one of the example handlers available in other repositories and have issues you will need to file support requests on those repositories.
 
 ### Inherited Properties
 
@@ -151,17 +154,28 @@ Sends a message to the other user over trade chat.
 #### Methods to Override
 These abstract methods need to be overridden in your customized UserHandler. They are called when certain events occur.
 
+ - `OnGroupAdd`: Called when the bot is invited to a Steam group. SHOULD RETURN bool: Whether to accept.
  - `OnChatRoomMessage`: Called when a chat room message is sent in a group chat.
- - `OnFriendAdd`: Called when the user adds the bot as a friend.
+ - `OnFriendAdd`: Called when the user adds the bot as a friend. SHOULD RETURN bool: Whether to accept.
  - `OnFriendRemove`: Called when the user removes the bot as a friend.
  - `OnLoginCompleted`: Called when the bot finishes logging into the Steam network.
  - `OnMessage`: Called when a message is received via Steam Chat.
+ - `OnTradeOfferUpdated`: Called when a trade offer is updated, including the first time it is seen. **WARN:** When the bot is restarted, this might get called again for trade offers it's been previously called on.
  - `OnTradeRequest`: Called when a user sends the bot a trade request.
  - `OnTradeError`: Called if an error occurs during trading.
  - `OnTradeTimeout`: Called if `MaximumTradeTime` or `MaximumActionGap` is exceeded.
+ - `OnTradeAwaitingConfirmation`: Called when created trade waits for additional confirmation.
  - `OnTradeInit`: Called when a trade is initiated (occurs after `OnTradeRequest`).
  - `OnTradeAddItem`: Called when an item is added to the trade.
  - `OnTradeRemoveItem`: Called when an item is removed from the trade.
  - `OnTradeMessage`: Called when a message is received in Trade Chat (not to be confused with `OnMessage`, which is for Steam Chat).
  - `OnTradeReady`: Called when user changes their Ready Status.
  - `OnTradeAccept`: Called when the user accepts the trade.
+
+#### Methods you CAN Override
+These virtual methods can to be overridden in your customized UserHandler. They are called when certain events occur.
+
+ - `OnChatRoomMessage`: Called when a chat message is sent in a chatroom.
+ - `OnBotCommand`: Called when an 'exec' command is given via botmanager.
+ - `OnTradeRequestReply`: Called when user accepts or denies bot's trade request.
+ - `OnTradeClose`: Called when user close active trade.
