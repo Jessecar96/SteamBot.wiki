@@ -2,7 +2,7 @@
 2. Set all your data in `SteamBot-master\Bin\Debug\settings.json`
 3. Create folder `authfiles` in `SteamBot-master\Bin\Debug\`
 4. Decrypt your Steam Desktop Authenticator
-5. Select the `.maFile` u want to use (if u need to identify the file find out your steam ID64)
+5. Select the `.maFile` you want to use (if you need to identify the file find out your Steam ID64)
 6. Copy the `.maFile` to `SteamBot-master\Bin\Debug\authfiles\`
 7. Rename the file `YourSteamUsername.auth`
 8. Start the Bot app
