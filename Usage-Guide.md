@@ -11,7 +11,7 @@ The Bot Manager allows a user to command the bots, whether in separate processes
 - `exec <bot> <command>` : Use to send command to the bot. It can be command from system commands listed below or your custom command implemented in UserHandler. If command is not on the list it will be routed to your UserHandler.
     - `linkauth` : Start interactive procedure for linking mobile authenticator to the bot account.
     - `getauth` : Generate current authenticator code (only works with connected authenticator).
-    - `unlinkauth` : Remove mobile authenticator form bot steam account.
+    - `unlinkauth` : Remove mobile authenticator from bot steam account.
 - `input <bot> <input>` : Use to send additional data to the bot. It can be required with some of systems commands or by your custom command. You can wait for this input in your UserHandler with `Bot.WaitForInput()`
 
 
