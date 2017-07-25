@@ -6,7 +6,7 @@ See the [Installation Guide](Installation-Guide) for details on building the Ste
 ## Configure the Bot
 In order to run SteamBot you need to configure your bots properties. This is done by creating a ``settings.json`` file located in the same place as the SteamBot executable or by renaming the ``settings-template.json``.
 
-The settings file is formatted using [JavaScript Object Notation (JSON)] (http://www.json.org) and must adhere to the syntactic structure of the language. Therefore it is advised to base your configuration off of the provided template file.
+The settings file is formatted using [JavaScript Object Notation (JSON)](http://www.json.org) and must adhere to the syntactic structure of the language. Therefore it is advised to base your configuration off of the provided template file.
 
 Here is a copy of the [template file](https://github.com/Jessecar96/SteamBot/blob/master/Bin/Debug/settings-template.json). This guide will describe each configuration option in the following sections.
 
@@ -72,7 +72,7 @@ Each entry in the ``Bots`` array consists of the following string-values pairs:
 
 - ``logFile``: **REQUIRED** The log file for this specific bot. It should be a string in quotes. This file must be unique for each bot.
 
-- ``BotControlClass``: **REQUIRED** The fully qualified class name that controls how this specific bot will behave. **It must be the fully qualified class (ie. SteamBot.SimpleUserHandler`).** Generally, this type is in a separate file like [SimpleUserHandler.cs] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/SimpleUserHandler.cs).  It should be a string in quotes.
+- ``BotControlClass``: **REQUIRED** The fully qualified class name that controls how this specific bot will behave. **It must be the fully qualified class (ie. SteamBot.SimpleUserHandler`).** Generally, this type is in a separate file like [SimpleUserHandler.cs](https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/SimpleUserHandler.cs).  It should be a string in quotes.
 
     Currently the SteamBot provides two default classes that can be used as a bot control class, *SteamBot.SimpleUserHandler* and *SteamBot.AdminUserHandler*. These classes can be extended or used as a basis for creating a new user handler class. See the next section for details on creating User Handlers.
 
@@ -109,7 +109,7 @@ You can edit the files ``SimpleUserHandler.cs`` or ``AdminUserHandler.cs`` as th
 
 To create a custom User Handler you are going to create a class that inherits from `SteamBot.UserHandler`. ``UserHandler`` is an abstract base class that provides several methods that *must be overridden* in order to work. When you override them in your custom class you can provide any implementation you want in order to fully customize your bot's responses to trades, responses to chat messages, item validation, etc. 
 
-The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do when the bot has been proposed a trade or sent a message. These methods are explained in [UserHandler.cs] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/UserHandler.cs) code comments but here is a basic run-down of what's available to your subclass if you decide to do this:
+The ``UserHandler`` methods are mostly reactionary in nature, i.e. what to do when the bot has been proposed a trade or sent a message. These methods are explained in [UserHandler.cs](https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/UserHandler.cs) code comments but here is a basic run-down of what's available to your subclass if you decide to do this:
 
 *If you create your own handler, remember to modify the ``BotControlClass`` setting in your configuration.*
 
@@ -119,7 +119,7 @@ If you are importing a preexisting handler, it needs to be added to the same pro
 
 ### Inherited Properties
 
-The following are some variables and properties that are inherited from `UserHandler.cs` and are available to you when you subclass your custom user handler. See [the source] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/UserHandler.cs) for more information.
+The following are some variables and properties that are inherited from `UserHandler.cs` and are available to you when you subclass your custom user handler. See [the source](https://github.com/Jessecar96/SteamBot/blob/master/SteamBot/UserHandler.cs) for more information.
 
 #### ``UserHandler.IsAdmin``
 Returns `true` if the other user interacting with the bot is one of the configured Admins. See settings.json format above.
