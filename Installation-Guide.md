@@ -2,7 +2,7 @@ These installation instructions will guide you through the processes of download
 
 ## Install Git (optional)
 
-Find a Git installation for your platform and install it. On Windows systems you can use [Github for Windows] (http://windows.github.com/). Whatever you install, it should provide a command prompt shell or integrate with an existing system prompt.
+Find a Git installation for your platform and install it. On Windows systems you can use [Github for Windows](http://windows.github.com/). Whatever you install, it should provide a command prompt shell or integrate with an existing system prompt.
 
 ## Getting the Code
 
@@ -14,7 +14,7 @@ This will place SteamBot's needed external dependencies in ``SteamBot\packages\`
 
 ## Compiling the Code
 
-To compile the source code use your favorite C# IDE to open [the solution file] (https://github.com/Jessecar96/SteamBot/blob/master/SteamBot.sln). 
+To compile the source code use your favorite C# IDE to open [the solution file](https://github.com/Jessecar96/SteamBot/blob/master/SteamBot.sln). 
 
 Development was done in Microsoft Visual Studio 2015 and MonoDevelop and both of those IDE can be used to compile the code. Visual Studio does provide a free "Express Edition" that can be used and MonoDevelop is a free and open source IDE.
 
@@ -35,4 +35,4 @@ Visual Studio 2010 does not have any issues with the build order because the sol
 
 ## Configuring your Bot
 
-Using the ``settings.json`` file is the main way to configure the bot. See the [Configuration Guide] (Configuration-Guide) for detailed information about using this file to configure your bot.
+Using the ``settings.json`` file is the main way to configure the bot. See the [Configuration Guide](Configuration-Guide) for detailed information about using this file to configure your bot.
