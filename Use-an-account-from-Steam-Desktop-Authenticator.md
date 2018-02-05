@@ -7,4 +7,4 @@
 7. Rename the file `YourSteamUsername.auth`
 8. Start the Bot app
 9. It will create the file `YourSteamUsername.sentryfile` in folder `SteamBot-master\Bin\Debug\sentryfiles\`
-10. You will be able to trade after 7 days
+10. You will be able to trade after 15 days
