@@ -35,4 +35,4 @@ Visual Studio 2010 does not have any issues with the build order because the sol
 
 ## Configuring your Bot
 
-Using the ``settings.json`` file is the main way to configure the bot. See the [Configuration Guide](Configuration-Guide) for detailed information about using this file to configure your bot.
+Using the ``settings.json`` file is the main way to configure the bot. See the [Configuration Guide](Configuration-Guide) for detailed information about using this file to configure your bot
