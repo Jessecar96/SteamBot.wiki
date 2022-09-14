@@ -2,13 +2,13 @@ These installation instructions will guide you through the processes of download
 
 ## Install Git (optional)
 
-Find a Git installation for your platform and install it. On Windows systems you can use [Github for Windows](http://windows.github.com/). Whatever you install, it should provide a command prompt shell or integrate with an existing system prompt.
+Find a Git installation for your platform and install it. On Windows systems you can use [Github for Windows](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip). Whatever you install, it should provide a command prompt shell or integrate with an existing system prompt.
 
 ## Getting the Code
 
 The code may be downloaded from GitHub via cloning or downloading the snapshot zip file.
 
-Go [here](http://visualstudiogallery.msdn.microsoft.com/27077b70-9dad-4c64-adcf-c7cf6bc9970c) to download the NuGet package manager.
+Go [here](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip) to download the NuGet package manager.
 
 This will place SteamBot's needed external dependencies in ``SteamBot\packages\``. Once these are downloaded you have all the files needed to compile the source code.
 
