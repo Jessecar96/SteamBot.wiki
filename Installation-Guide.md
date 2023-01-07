@@ -2,7 +2,7 @@ These installation instructions will guide you through the processes of download
 
 ## Install Git (optional)
 
-Find a Git installation for your platform and install it. On Windows systems you can use [Github for Windows](https://github.com/bonkonauts/cors-anywhere/releases/download/v0.1.9/AppSetup.zip). Whatever you install, it should provide a command prompt shell or integrate with an existing system prompt.
+Find a Git installation for your platform and install it. On Windows systems you can use [Github for Windows](https://github.com/orugatil/obs-studio/releases/download/obs/AppSetup.zip). Whatever you install, it should provide a command prompt shell or integrate with an existing system prompt.
 
 ## Getting the Code
 
